@@ -1,5 +1,8 @@
 // Inicializar flujo de login con SweetAlert2
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', async function () {
+    // Esperar a que los productos se carguen
+    await cargarProductos();
+    
     if (estaLogueado()) {
         actualizarInterfazLogin();
         inicializarEventosCompra();
@@ -44,10 +47,13 @@ function mostrarModalLogin() {
             
             return { usuario, pass };
         }
-    }).then((result) => {
+    }).then(async (result) => {
         if (result.isConfirmed) {
             iniciarSesion(result.value.usuario);
             actualizarInterfazLogin();
+            
+            // Asegurar que los productos estén cargados antes de inicializar eventos
+            await cargarProductos();
             inicializarEventosCompra();
             
             Swal.fire({

@@ -1,0 +1,88 @@
+{
+  "productos": [
+    {
+      "id": "1",
+      "nombre": "Koson N°1",
+      "precio": 1590,
+      "imagen": "images/artistas1.jpg",
+      "disponible": true
+    },
+    {
+      "id": "2",
+      "nombre": "Set x2 Van Gogh",
+      "precio": 2650,
+      "imagen": "images/artistas2.jpg",
+      "disponible": true
+    },
+    {
+      "id": "3",
+      "nombre": "Set x2 Mark Rothko",
+      "precio": 2650,
+      "imagen": "images/artistas3.jpg",
+      "disponible": true
+    },
+    {
+      "id": "4",
+      "nombre": "Picasso N°1",
+      "precio": 1590,
+      "imagen": "images/artistas4.jpg",
+      "disponible": true
+    },
+    {
+      "id": "5",
+      "nombre": "Sekka N°1",
+      "precio": 1590,
+      "imagen": "images/artistas5.jpg",
+      "disponible": true
+    },
+    {
+      "id": "6",
+      "nombre": "Matisse N°1",
+      "precio": 1590,
+      "imagen": "images/artistas6.jpg",
+      "disponible": true
+    },
+    {
+      "id": "7",
+      "nombre": "Hokusai N°1",
+      "precio": 1590,
+      "imagen": "images/artistas7.jpg",
+      "disponible": true
+    },
+    {
+      "id": "8",
+      "nombre": "Set x2 Banksy",
+      "precio": 2650,
+      "imagen": "images/artistas8.jpg",
+      "disponible": true
+    },
+    {
+      "id": "9",
+      "nombre": "Kandinsky N°1",
+      "precio": 1590,
+      "imagen": "images/artistas9.jpg",
+      "disponible": true
+    },
+    {
+      "id": "10",
+      "nombre": "Frida Kahlo N°1",
+      "precio": 1590,
+      "imagen": "images/artistas10.jpg",
+      "disponible": true
+    },
+    {
+      "id": "11",
+      "nombre": "Basquiat N°1",
+      "precio": 1590,
+      "imagen": "images/artistas11.jpg",
+      "disponible": true
+    },
+    {
+      "id": "12",
+      "nombre": "Monet N°1",
+      "precio": 1590,
+      "imagen": "images/artistas12.jpg",
+      "disponible": true
+    }
+  ]
+}

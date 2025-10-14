@@ -1,0 +1,10 @@
+@use "presets/reset";
+@use "presets/body";
+@use "presets/header";
+@use "presets/footer";
+@use "presets/submenuColecciones";
+
+//PAGES______ 
+@use "pages-sass/pageCarrito" as *;
+@use "pages-sass/pageProximamente" as *;
+@use "pages-sass/pageIndex" as *;

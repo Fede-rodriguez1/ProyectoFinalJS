@@ -94,9 +94,4 @@ function obtenerInformacionDB() {
     return productosDB;
 }
 
-// Cargar productos automáticamente cuando se carga el script
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', cargarProductos);
-} else {
-    cargarProductos();
-}
+// Los productos se cargarán cuando se llame a cargarProductos() desde aplicacion.js

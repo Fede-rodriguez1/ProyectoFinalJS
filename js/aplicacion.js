@@ -1,7 +1,10 @@
-// Inicializar flujo de login con SweetAlert2
-document.addEventListener('DOMContentLoaded', async function () {
-    // Esperar a que los productos se carguen
+// Inicializar la aplicación
+async function inicializarApp() {
     await cargarProductos();
+    
+    if (document.getElementById('mainCardsColecciones')) {
+        renderizarCatalogo();
+    }
     
     if (estaLogueado()) {
         actualizarInterfazLogin();
@@ -10,7 +13,10 @@ document.addEventListener('DOMContentLoaded', async function () {
     }
 
     mostrarModalLogin();
-});
+}
+
+// Ejecutar inicialización
+inicializarApp();
 
 /**
  * Muestra el modal de login con SweetAlert2
@@ -54,6 +60,12 @@ function mostrarModalLogin() {
             
             // Asegurar que los productos estén cargados antes de inicializar eventos
             await cargarProductos();
+            
+            // Renderizar catálogo si estamos en la página principal
+            if (document.getElementById('mainCardsColecciones')) {
+                renderizarCatalogo();
+            }
+            
             inicializarEventosCompra();
             
             Swal.fire({

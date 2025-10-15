@@ -14,8 +14,18 @@ function obtenerRutaImagenes() {
  * Muestra alerta con SweetAlert2 cuando se agrega un producto al carrito
  * @param {Object} producto 
  */
+
 function mostrarModalProductoAgregado(producto) {
-    const rutaImagen = `${obtenerRutaImagenes()}artistas${producto.id}.jpg`;
+    // Ajustar ruta de imagen según ubicación actual
+    let rutaImagen;
+    if (producto.imagen) {
+        const esEnPages = window.location.pathname.includes('Pages/');
+        rutaImagen = esEnPages && !producto.imagen.startsWith('../') 
+            ? `../${producto.imagen}` 
+            : producto.imagen;
+    } else {
+        rutaImagen = `${obtenerRutaImagenes()}artistas${producto.id}.jpg`;
+    }
     
     Swal.fire({
         title: '¡Producto Agregado!',
@@ -72,9 +82,22 @@ function mostrarModalResumenCompra() {
         const subtotal = item.precio * item.cantidad;
         totalCompra += subtotal;
         
+        // Ajustar ruta de imagen según ubicación actual
+        let rutaImagen;
+        if (item.imagen) {
+            // Si estamos en Pages/, agregar ../ al inicio
+            const esEnPages = window.location.pathname.includes('Pages/');
+            rutaImagen = esEnPages && !item.imagen.startsWith('../') 
+                ? `../${item.imagen}` 
+                : item.imagen;
+        } else {
+            // Fallback para productos sin imagen en JSON
+            rutaImagen = `${obtenerRutaImagenes()}artistas${item.id}.jpg`;
+        }
+        
         html += `
             <div style="display: flex; align-items: center; padding: 15px; border: 1px solid #dee2e6; border-radius: 8px; margin-bottom: 10px; background: #f8f9fa;">
-                <img src="${obtenerRutaImagenes()}artistas${item.id}.jpg" 
+                <img src="${rutaImagen}" 
                      alt="${item.nombre}" 
                      style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px; margin-right: 15px;">
                 <div style="flex: 1; text-align: left;">

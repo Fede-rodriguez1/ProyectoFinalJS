@@ -1,4 +1,87 @@
 /**
+ * Renderiza los productos en el catálogo principal
+ */
+function renderizarCatalogo() {
+    const main = document.getElementById('mainCardsColecciones');
+    if (!main) return;
+    
+    const productosDisponibles = obtenerProductos();
+    if (productosDisponibles.length === 0) return;
+    
+    // Limpiar contenido
+    main.innerHTML = '';
+    
+    // Dividir productos en 3 secciones de 4 productos cada una
+    const seccion1 = productosDisponibles.slice(0, 4);
+    const seccion2 = productosDisponibles.slice(4, 8);
+    const seccion3 = productosDisponibles.slice(8, 12);
+    
+    // Crear sección 1
+    const section1 = document.createElement('section');
+    section1.className = 'mainCardsColecciones1';
+    seccion1.forEach((producto, index) => {
+        const article = crearCardProducto(producto, index + 1);
+        section1.appendChild(article);
+    });
+    main.appendChild(section1);
+    
+    // Crear sección 2
+    const section2 = document.createElement('section');
+    section2.className = 'mainCardsColecciones2';
+    seccion2.forEach((producto, index) => {
+        const article = crearCardProducto(producto, index + 5);
+        section2.appendChild(article);
+    });
+    main.appendChild(section2);
+    
+    // Crear sección 3
+    const section3 = document.createElement('section');
+    section3.className = 'mainCardsColecciones3';
+    seccion3.forEach((producto, index) => {
+        const article = crearCardProducto(producto, index + 9);
+        section3.appendChild(article);
+    });
+    main.appendChild(section3);
+    
+    // Agregar paginación
+    const paginacion = document.createElement('nav');
+    paginacion.innerHTML = `
+        <ul class="pagination justify-content-center h5">
+            <li class="page-item disabled"><a class="page-link bg-black text-white">Previous</a></li>
+            <li class="page-item bg-dark active"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link bg-black text-white" href="Pages/proximamente.html">2</a></li>
+            <li class="page-item"><a class="page-link bg-black text-white" href="Pages/proximamente.html">3</a></li>
+            <li class="page-item"><a class="page-link bg-black text-white" href="Pages/proximamente.html">Next</a></li>
+        </ul>
+    `;
+    main.appendChild(paginacion);
+}
+
+/**
+ * Crea una card de producto
+ * @param {Object} producto
+ * @param {number} index
+ * @returns {HTMLElement}
+ */
+function crearCardProducto(producto, index) {
+    const article = document.createElement('article');
+    article.className = `mainCardArtistas${index} card-item`;
+    
+    article.innerHTML = `
+        <a href="Pages/proximamente.html">
+            <img class="card-image" src="${producto.imagen}" alt="${producto.nombre}">
+        </a>
+        <button class="btn-comprar" data-product-id="${producto.id}">Comprar</button>
+        <div class="mainColeccionesTextos"> 
+            <h5>${producto.nombre}</h5>
+            <h6>A partir de: $ ${producto.precio}</h6>
+        </div>
+    `;
+    
+    return article;
+}
+
+/**
  * Actualiza la interfaz según el estado de login
  */
 function actualizarInterfazLogin() {
@@ -123,12 +206,17 @@ function mostrarProductosCarrito() {
     listaProductos.innerHTML = '';
     
     carrito.forEach(producto => {
+        // Usar imagen del producto desde JSON, con fallback
+        const rutaImagen = producto.imagen 
+            ? (producto.imagen.startsWith('../') ? producto.imagen : `../${producto.imagen}`)
+            : `../images/artistas${producto.id}.jpg`;
+        
         const productoElement = document.createElement('div');
         productoElement.className = 'producto-carrito';
         productoElement.innerHTML = `
             <div class="row align-items-center mb-3 p-3 border rounded">
                 <div class="col-md-2">
-                    <img src="../images/artistas${producto.id}.jpg" alt="${producto.nombre}" class="img-fluid rounded">
+                    <img src="${rutaImagen}" alt="${producto.nombre}" class="img-fluid rounded">
                 </div>
                 <div class="col-md-4">
                     <h5>${producto.nombre}</h5>
